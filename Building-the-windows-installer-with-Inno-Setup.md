@@ -1,22 +1,22 @@
-= How to use Inno Install to create a setup file for knossos =
-== what you need ==
+# How to create a Knossos installer with Inno Setup
+## what you need
 
- * Inno Setup (http://www.jrsoftware.org/isdl.php#stable)
- * all dll files in your Knossos Folder
+* Inno Setup (http://www.jrsoftware.org/isdl.php#stable)
+* all dll files in your Knossos Folder
 
-= Changing the Version Number =
+## Changing the Version Number
 
 File:knossos-global.h
 
-#define KVERSION "x.x"
+`#define KVERSION "x.x"`
 
 File:installer/install.iss
 
-#define MyAppVersion "x.x"
+`#define MyAppVersion "x.x"`
 
 File:splashscreen.psd
 
-= build the Setup =
+## build the Setup
 
  * checkout the latest Version of Knossos
  * build the latest version of Knossos with MinGW. Build configuration:
