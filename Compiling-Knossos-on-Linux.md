@@ -1,3 +1,10 @@
+## Knossos 4
+### Arch Linux / Antergos / Manjaro
+
+There is a PKGBUILD for KNOSSOS in the Arch User Repository (https://aur.archlinux.org/packages/kn/knossos/PKGBUILD, https://aur.archlinux.org/packages/knossos/), so if you are on an Arch or an Arch-based distribution and have yaourt installed, you can download, compile, package and install KNOSSOS with all its dependencies interactively by simply running
+
+`$ yaourt -S knossos`
+
 ## Knossos <=3.4
 ###Ubuntu 12.04 and 12.10
 
