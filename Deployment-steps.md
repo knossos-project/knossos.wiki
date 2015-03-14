@@ -1,6 +1,9 @@
-### build and test-deploy on all platforms → git tag release → release-deploy
+### Steps
+* build and test-deploy on all platforms
+* `git tag` release
+* release-deploy
 
-### version update
+### Preparation – version update
 * `version.h.in`
 * `resources/doc/documentation.html`
 * `installer/aur/PKGBUILD`
@@ -9,9 +12,10 @@
 * `installer/install64.iss`
 * maybe update Splash
 
-### git tag and build
-* `KREVISION` inside `version.h` in the build directory should get updated
+### Source release – `git tag` and build
+* `KREVISION` inside `version.h` in the build directory should automatically get updated
 
+## Distribution release
 ### AUR package
 * `updpkgsums` → `makepkg --source` → upload to AUR  
 (you cannot test the final AUR package beforehand because it is build upon the git tag)
