@@ -12,7 +12,7 @@ https://drive.google.com/folderview?id=0B1vZJx8YIElmMWY2ckNtYmtBVGs&usp=sharing
 
 #### Example for Windows 64 bit:
 
-1. Install msys2: http://sourceforge.net/projects/msys2/ 
+1. Install [msys2](http://sourceforge.net/projects/msys2/)
 2. Start mingw64_shell.bat
 3. In the shell install the dependencies with pacman with following command: `pacman -S [packagename]`
 
