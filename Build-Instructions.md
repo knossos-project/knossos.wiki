@@ -1,4 +1,3 @@
-## Build Instructions
 This Project uses [CMake](http://cmake.org/) to generate its makefiles.  
 It is also encouraged that you use the [ninja](http://martine.github.io/ninja/) buildengine.  
 We use the `QtCreator` IDE which has support for both of the above.  
