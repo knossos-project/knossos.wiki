@@ -20,10 +20,10 @@ Supervoxel_IDs = uint64, {' ', uint64};
 Position = int32, ' ', int32, ' ', int32;
 Category = Comment = −'\n';
 ```
-Object_ID is a unique identifier for a supervoxel. 
-The Immutability_flag is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable). 
-Position are space-seperated x, y and z voxel coordinates assigned to an object. 
-Category and Comment each occupy a line on their own – without any escape characters. 
+`Object_ID` is a unique identifier for a supervoxel. 
+The `Immutability_flag` is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable). 
+`Position` are space-seperated x, y and z voxel coordinates assigned to an object. 
+`Category` and `Comment` each occupy a line on their own – without any escape characters. 
 
 Example: 
 ```
