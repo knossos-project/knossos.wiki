@@ -1,4 +1,3 @@
-## Building the Knossos Cuber
 The Knossos Cuber is a python tool used to create KNOSSOS datasets from image stacks.
 Its dependencies are:
 * Python 2
