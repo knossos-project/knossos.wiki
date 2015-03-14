@@ -12,7 +12,7 @@ e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`
 The merge list is used to group supervoxels (groups of voxels with the same unique ID) into objects and assign information to them. 
 It’s just a text file where each object occupies 4 lines. 
 ```
-Object = Object_ID, immutability_flag, supervoxel_IDs, '\n', position, '\n', category, '\n', comment;
+Object = Object_ID, immutability_flag, supervoxel_IDs, '\n', position, '\n', category, '\n', comment, '\n';
 
 Object_ID = uint64, ' ';
 immutability_flag = (0|1), ' ';
