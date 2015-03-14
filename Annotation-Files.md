@@ -12,16 +12,18 @@ e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`
 The merge list is used to group supervoxels (groups of voxels with the same unique ID) into objects and assign information to them. 
 It’s just a text file where each object occupies 4 lines. 
 ```
-Object = Object_ID, immutability_flag, supervoxel_IDs, '\n', position, '\n', category, '\n', comment, '\n';
+Object = Object_ID, Immutability_flag, Supervoxel_IDs, '\n', Position, '\n', Category, '\n', Comment, '\n';
 
 Object_ID = uint64, ' ';
-immutability_flag = (0|1), ' ';
-supervoxel_IDs = uint64, {' ', uint64};
-position = int32, ' ', int32, ' ', int32;
-category = comment = −'\n';
+Immutability_flag = (0|1), ' ';
+Supervoxel_IDs = uint64, {' ', uint64};
+Position = int32, ' ', int32, ' ', int32;
+Category = Comment = −'\n';
 ```
-The immutability_flag is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable). 
-category and comment each occupy a line on their own – without any escape characters. 
+Object_ID is a unique identifier for a supervoxel. 
+The Immutability_flag is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable). 
+Position are space-seperated x, y and z voxel coordinates assigned to an object. 
+Category and Comment each occupy a line on their own – without any escape characters. 
 
 Example: 
 ```
