@@ -1,7 +1,7 @@
 This Project uses [CMake](http://cmake.org/) to generate its makefiles.  
 It is also encouraged that you use the [ninja](http://martine.github.io/ninja/) buildengine.  
 We use the `QtCreator` IDE which has support for both of the above.  
-For development on `Windows` we use [msys2](https://sourceforge.net/p/msys2/wiki/MSYS2%20installation) where nearly all dependencies are available as official packages (`QuaZIP` and `PythonQt` are currently only packaged inhouse)
+For development on `Windows` we use [msys2](https://github.com/knossos-project/knossos/wiki/msys2-setup-on-Windows) where nearly all dependencies are available as official packages (`QuaZIP` and `PythonQt` are currently only packaged inhouse)
 
 ### Inital setup
 Open the `CMakeLists.txt` in QtCreator like a project file which will create a »knossos-build« folder next to your source folder. 
