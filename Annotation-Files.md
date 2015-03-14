@@ -31,12 +31,10 @@ Example:
 5333 5267 2880
 mito
 whatever one may want to add here
-1 1 1 2
 ```
 ```
-test
-1024 2048 4096
 3151 0 2257 2654 2663 3018 3023 3029 3150 3294 3297 3298 3363
+1024 2048 4096
 neuron
 proofread merge
 ```
