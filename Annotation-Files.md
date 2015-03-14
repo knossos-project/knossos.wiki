@@ -18,7 +18,7 @@ Object_ID = uint64, ' ';
 immutability_flag = (0|1), ' ';
 supervoxel_IDs = uint64, {' ', uint64};
 position = int32, ' ', int32, ' ', int32;
-category = comment = −’\n’;
+category = comment = −'\n';
 ```
 The immutability_flag is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable). 
 category and comment each occupy a line on their own – without any escape characters. 
