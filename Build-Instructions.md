@@ -31,8 +31,8 @@ At this point, uncomment one of the lines corresponding to a server near you, sa
 ```
 # pacman -Syy
 # pacman -S wget tar git sudo gcc fakeroot make ttf-dejavu
-# mkdir juju/packages
-# cd juju/packages
+# mkdir ~/juju/packages
+# cd ~/juju/packages
 # wget https://aur.archlinux.org/packages/qt/qt5-python27/qt5-python27.tar.gz -O - | tar xz
 # wget https://aur.archlinux.org/packages/qu/quazip-qt5/quazip-qt5.tar.gz -O - | tar xz
 # cd qt5-python27
