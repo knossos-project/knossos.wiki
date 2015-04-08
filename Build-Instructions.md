@@ -56,7 +56,7 @@ You can now build Knossos from source. You can either use our AUR package:
 ... or build the latest code from our repository:
 
 ```
-# cd ~
+# cd
 # mkdir knossos-source
 # cd knossos-source
 # git clone https://github.com/knossos-project/knossos.git
