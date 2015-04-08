@@ -37,10 +37,10 @@ At this point, uncomment one of the lines corresponding to a server near you, sa
 # wget https://aur.archlinux.org/packages/qu/quazip-qt5/quazip-qt5.tar.gz -O - | tar xz
 # cd qt5-python27
 # makepkg -s
-# pacman -U qt5-python27-3.0-1-any.pkg.tar.xz
+# pacman -U *.pkg.tar.xz
 # cd ../quazip-qt5/
 # makepkg -s
-# pacman -U quazip-qt5-0.7.1-1-x86_64.pkg.tar.xz
+# pacman -U *.pkg.tar.xz
 ```
 
 You can now build Knossos from source. You can either use our AUR package:
@@ -50,7 +50,7 @@ You can now build Knossos from source. You can either use our AUR package:
 # wget https://aur.archlinux.org/packages/kn/knossos/knossos.tar.gz -O - | tar xz
 # cd knossos
 # makepkg -s
-# pacman -U knossos-4.1.1-2-x86_64.pkg.tar.xz
+# pacman -U *.pkg.tar.xz
 ```
 
 ... or build the latest code from our repository:
