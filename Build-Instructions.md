@@ -15,9 +15,9 @@ You can add a second build configuration choosing a separate build folder in QtC
 Sometimes (when the `CMakeLists.txt` got changed) the cmake wizard inside QtCreator will popup again and wants you to generate the project files anew. 
 When you do this, make sure the CMake flags correspond correctly to the configuration you expect in the folder mentioned in the first sentence.
 
-### Setting up a Linux Build Environment
+### Step-by-Step: Setting up a Linux Build Environment
 
-We provide Arch AUR packages for [quazip](https://aur.archlinux.org/packages/quazip-qt5/) and [PythonQT](https://aur.archlinux.org/packages/qt5-python27/) for which your distribution may not provide packages. You can profit from these on any Linux system by using the [juju mini-distribution](https://github.com/fsquillace/juju) that you can install in your home directory. The following step-by-step instructions will enable you to build the latest Knossos source on any linux distribution:
+Some distributions do not provide adequate versions of Knossos dependencies or do not provide some dependencies at all. We therefore provide step-by-step instructions based on the Arch Linux based [juju mini-distribution](https://github.com/fsquillace/juju) that you can install in your home directory. You can use that to install our AUR packages (i.e. [quazip](https://aur.archlinux.org/packages/quazip-qt5/ and [PythonQT](https://aur.archlinux.org/packages/qt5-python27/) and all other dependencies.
 
 ```
 $ git clone git://github.com/fsquillace/juju ~/juju
