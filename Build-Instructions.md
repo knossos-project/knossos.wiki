@@ -17,7 +17,7 @@ When you do this, make sure the CMake flags correspond correctly to the configur
 
 ### Step-by-Step: Setting up a Linux Build Environment
 
-Some distributions do not provide adequate versions of Knossos dependencies or do not provide some dependencies at all. We therefore provide step-by-step instructions based on the Arch Linux based [juju mini-distribution](https://github.com/fsquillace/juju) that you can install in your home directory. You can use that to install our AUR packages (i.e. [quazip](https://aur.archlinux.org/packages/quazip-qt5/ and [PythonQT](https://aur.archlinux.org/packages/qt5-python27/) and all other dependencies.
+Some distributions do not provide adequate versions of Knossos dependencies or do not provide some dependencies at all. We therefore provide step-by-step instructions based on the Arch Linux based [juju mini-distribution](https://github.com/fsquillace/juju) that you can install in your home directory. You can use that to install our AUR packages (i.e. [quazip](https://aur.archlinux.org/packages/quazip-qt5/) and [PythonQT](https://aur.archlinux.org/packages/qt5-python27/) and all other dependencies.
 
 ```
 $ git clone git://github.com/fsquillace/juju ~/juju
