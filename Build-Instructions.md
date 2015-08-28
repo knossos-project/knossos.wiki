@@ -38,6 +38,11 @@ $ junest -f
 # pacman -U *.pkg.tar.xz
 ```
 
+If you have an NVIDIA card, install the appropriate driver, e.g.:
+```
+# pacman -S nvidia-304xx nvidia-304xx-libgl
+```
+
 You can now build Knossos from source. Get the latest code from our repository:
 
 ```
