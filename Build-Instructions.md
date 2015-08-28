@@ -22,7 +22,7 @@ Some distributions do not provide adequate versions of Knossos dependencies or d
 Note: The exact instructions have been changing relatively quickly, so you may have to treat this as a starting point, in case e.g. some package name changed.
 
 ```
-$  git clone git://github.com/fsquillace/junest ~/junest
+$ git clone git://github.com/fsquillace/junest ~/junest
 $ export PATH=~/junest/bin:$PATH  # or add this do your shell init scripts, e.g. ~/.bashrc
 $ junest -f
 # pacman -Syy
