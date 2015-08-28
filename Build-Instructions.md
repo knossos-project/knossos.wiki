@@ -26,9 +26,6 @@ $ git clone git://github.com/fsquillace/junest ~/junest
 $ export PATH=~/junest/bin:$PATH  # or add this do your shell init scripts, e.g. ~/.bashrc
 $ junest -f
 # pacman -Syy
-# pacman -Sy nano
-# nano /etc/pacman.d/mirrorlist # Choose a mirror close to you
-# pacman -Syy
 # pacman -S wget tar git sudo gcc fakeroot make ttf-dejavu quazip-qt5 boost-libs boost snappy
 # mkdir ~/juju/packages
 # cd ~/juju/packages
