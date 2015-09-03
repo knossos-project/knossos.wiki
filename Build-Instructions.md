@@ -35,10 +35,10 @@ $ junest -f
 # pacman -U *.pkg.tar.xz
 ```
 
-If you have an NVIDIA card, install the appropriate driver, e.g.:
-```
-# pacman -S nvidia-304xx nvidia-304xx-libgl
-```
+You need to have a `libGL` version installed which is compatible to the driver in your host OS.  
+For the opensource drivers of all vendors this is `mesa-libgl`.  
+For the proprietary drivers, there are different versions depending on how old your graphics cards is ([AMD](https://wiki.archlinux.org/index.php/AMD_Catalyst#Installation), [NVIDIA](https://wiki.archlinux.org/index.php/NVIDIA#Installing)).  
+You only need to install the appropriate package providing `libGL` and don’t have to worry about setting up the driver. 
 
 You can now build Knossos from source. Get the latest code from our repository:
 
