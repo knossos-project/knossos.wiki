@@ -17,43 +17,17 @@ When you do this, make sure the CMake flags correspond correctly to the configur
 
 ### Step-by-Step: Setting up a Linux Build Environment
 
-Some distributions do not provide adequate versions of Knossos dependencies or do not provide some dependencies at all. We therefore provide step-by-step instructions based on the Arch Linux based [junest mini-distribution](https://github.com/fsquillace/junest) that you can install in your home directory.
-
-Note: The exact instructions have been changing relatively quickly, so you may have to treat this as a starting point, in case e.g. some package name changed.
+Some distributions do not provide adequate versions of KNOSSOS’ dependencies or do not provide some dependencies at all. We therefore provide step-by-step instructions based on the Arch Linux based [junest mini-distribution](https://github.com/fsquillace/junest) that you can install in your home directory.
 
 ```
-$ git clone git://github.com/fsquillace/junest ~/junest
-$ export PATH=~/junest/bin:$PATH  # or add this do your shell init scripts, e.g. ~/.bashrc
-$ junest -f
-# pacman -Syy
-# pacman -S wget tar git sudo gcc fakeroot make ttf-dejavu quazip-qt5 boost-libs boost snappy
-# mkdir ~/juju/packages
-# cd ~/juju/packages
-# wget https://aur.archlinux.org/cgit/aur.git/snapshot/qt5-python27-git.tar.gz -O - | tar xz
-# cd qt5-python27-git
-# makepkg -s
-# pacman -U *.pkg.tar.xz
+$ git clone git://github.com/fsquillace/junest
+$ junest/bin/junest -f
+> pacman -Syu sudo
+> yaourt -S base-devel git ttf-dejavu qt5-python27-git
 ```
+then `yaourt -S knossos` or `yaourt -S knossos-git`
 
-You need to have a `libGL` version installed which is compatible to the driver in your host OS.  
+You need to have a `libGL` version installed which is compatible to the driver in your host OS (it will ask you which one to install).  
 For the opensource drivers of all vendors this is `mesa-libgl`.  
 For the proprietary drivers, there are different versions depending on how old your graphics cards is ([AMD](https://wiki.archlinux.org/index.php/AMD_Catalyst#Installation), [NVIDIA](https://wiki.archlinux.org/index.php/NVIDIA#Installing)).  
-You only need to install the appropriate package providing `libGL` and don’t have to worry about setting up the driver. 
-
-You can now build Knossos from source. Get the latest code from our repository:
-
-```
-# cd
-# mkdir knossos-source
-# cd knossos-source
-# git clone https://github.com/knossos-project/knossos.git
-# cd knossos
-```
-... now, complete the build.
-
-```
-# mkdir build
-# cd build
-# cmake -G Ninja ..
-# ninja
-```
+You only need to install the appropriate package providing `libGL` and don’t have to worry about setting up the driver. But, at least for the NVIDIA driver, both the major (provided as separate packages i.e. `nvidia-340xx-libgl`) and minor (340.**93**) release numbers are important so you may have to use the program `downgrade` to find an older version. 
