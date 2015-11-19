@@ -6,7 +6,7 @@ For development on `Windows` we use [msys2](https://github.com/knossos-project/k
 ### Inital Setup
 Open the `CMakeLists.txt` in QtCreator like a project file which will create a »knossos-build« folder next to your source folder. 
 It will also let you choose if you want to use ›make‹ or ›ninja‹. 
-There is also a `CustomLibraryLocations.cmake` where you can add locations for CMake to search for all the prerequisites. 
+There is also a `CustomLibraryLocations.cmake` where you can tell CMake to search for prerequisites in non-standard locations. 
 
 ### Debug Configuration
 If no build type is specified ›Knossos‹ builds in release mode.  
