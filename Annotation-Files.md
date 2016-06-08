@@ -13,18 +13,20 @@ You can generate these by dumping the in-memory representation of a [snappy](htt
 The merge list is used to group supervoxels (groups of voxels with the same unique ID) into objects and assign information to them. 
 It’s just a text file where each object occupies 4 lines. 
 ```
-Object = Object_ID, ToDo_flag, Immutability_flag, Supervoxel_IDs, '\n', Position, '\n', Category, '\n', Comment, '\n';
+Object = Object_ID, ToDo_flag, Immutability_flag, Supervoxel_IDs, '\n', Position, [' ', Color], '\n', Category, '\n', Comment, '\n';
 
 Object_ID = uint64, ' ';
 ToDo_flag = Immutability_flag = (0|1), ' ';
 Supervoxel_IDs = uint64, {' ', uint64};
 Position = int32, ' ', int32, ' ', int32;
+Color = uint8, ' ', uint8, ' ', uint8;
 Category = Comment = −'\n';
 ```
 `Object_ID` is a unique identifier for the group of `Supervoxel_IDs`.  
 `ToDo_flag` represents objects marked to be evaluated by the annotator.  
 The `Immutability_flag` is used to represent if an object should persist in the list after it was merged by proofreaders (i. e. for later unmerging, usually all initial objects given to proofreaders are marked as immutable).  
-`Position` are space-seperated x, y and z voxel coordinates assigned to an object.  
+`Position` are space-separated x, y and z voxel coordinates assigned to an object.  
+`Color` is an optional space separated tuple of the red, green and blue components of a custom color.  
 `Category` and `Comment` each occupy a line on their own – without any escape characters. 
 
 Example: 
@@ -36,7 +38,7 @@ whatever one may want to add here
 ```
 ```
 3151 1 0 2257 2654 2663 3018 3023 3029 3150 3294 3297 3298 3363
-1024 2048 4096
+1024 2048 4096 16 25 222
 neuron
 proofread merge
 ```
