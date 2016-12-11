@@ -1,3 +1,3 @@
 You can get the latest binary releases [here](https://github.com/knossos-project/knossos/releases).  
 Alternatively [setup a build environment](https://github.com/knossos-project/knossos/wiki/Build-Instructions) for the latest sources yourself.  
-There is also an explanation of the [Annotation File Format](https://github.com/knossos-project/knossos/wiki/Annotation-Files) you can load and save with Knossos. 
+There is also an explanation of the [Annotation File Format](https://github.com/knossos-project/knossos/wiki/Annotation-Files) you can load and save with KNOSSOS. 
