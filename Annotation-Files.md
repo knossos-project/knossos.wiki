@@ -44,8 +44,8 @@ neuron
 proofread merge
 ```
 
-### Point cloud (`.xyz`)
-A point cloud is a collection of points, colors and indices. In KNOSSOS we represent it as triangle mesh. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree.
+### Triangle Mesh (`.xyz`)
+A triangle mesh is a collection of vertices, colors and indices. The filename usually consists only of the tree id to which the mesh belongs. Otherwise it will be associated to a newly created tree.
 The format is a simple space-separated variation of the text-based `.xyz` file format:
 ```
 Version
