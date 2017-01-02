@@ -7,7 +7,7 @@ the filenames consist of: the experiment name, '\_', the magnification, 'x' 'y' 
 e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`  
 You can generate these by dumping the in-memory representation of a [snappy](https://github.com/google/snappy)-compressed cube into a file using a snappy library binding or a tool like [snzip](https://github.com/kubo/snzip) which does so with its `snappy-in-java` format. 
 * A file `mergelist.txt` containing information about objects which span multiple overlay ids with the format specified below
-* Several `*.xyz` files containing vertices, colors and indices to define a *point cloud*. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree. The format is specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files/_edit#point-cloud-xyz).
+* Several `*.xyz` files containing vertices, colors and indices to define a *point cloud*. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree. The format is specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files#point-cloud-xyz).
 
 ###Merge list
 
