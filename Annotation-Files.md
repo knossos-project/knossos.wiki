@@ -42,3 +42,38 @@ whatever one may want to add here
 neuron
 proofread merge
 ```
+
+### Point cloud (`.xyz`)
+A point cloud is a collection of points, colors and indices. In KNOSSOS we represent it as triangle mesh.
+It’s a simple space-separated variation of the text-based `.xyz` file format:
+```
+Version
+Vertex_Count
+Vertex, {Vertex}
+Vertex, {Vertex}
+```
+```
+Version = v., '\n';
+Vertex_Count = int32, '\n'
+Vertex = Position, [' ', Color], '\n';
+Position = int32, ' ', int32, ' ', int32;
+Color = float, ' ', float, ' ', float
+Index = uint32, '\n'
+```
+
+`Version` is a version number for the file format. The current version number is: `v0`.  
+`Position` are space-separated x, y and z voxel coordinates assigned to the vertex.  
+`Color` is an optional space separated tuple of the red, green, blue and alpha components of a custom color.  
+`Index` indexes into the vertices to define a triangle.  
+
+Example: 
+```
+v0
+3
+0 0 0 1 0 0 1
+100 0 0 1 0 0 1
+50 50 0 1 0 0 1
+0
+1
+2
+```
