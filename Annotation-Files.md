@@ -50,7 +50,7 @@ It’s a simple space-separated variation of the text-based `.xyz` file format:
 Version
 Vertex_Count
 Vertex, {Vertex}
-Vertex, {Vertex}
+Index, {Index}
 ```
 ```
 Version = v., '\n';
