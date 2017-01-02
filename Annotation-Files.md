@@ -1,12 +1,13 @@
 Although Knossos can still load and export `*.nml` files, the recommended way is to use the new annotation files. 
 
-The annotation files `*.k.zip` are zip archives that can currently contain 3 things: 
+The annotation files `*.k.zip` are zip archives that can currently contain 4 things: 
 * A file `annotation.xml` which is formerly known as `*.nml` containing general information about the whole annotation and optionally a skeleton (for an easy start the contents are currently the same as you’d get when exporting as `*.nml`, but the vision is to split the skeleton from skeleton independent information in the future)
 * several `*.seg.sz` files containing segmentation overlay cubes which are loaded at higher priority than files from disk and saved when cubes got edited  
 the filenames consist of: the experiment name, '\_', the magnification, 'x' 'y' and 'z' with their respective cubes coordinates  
 e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`  
 You can generate these by dumping the in-memory representation of a [snappy](https://github.com/google/snappy)-compressed cube into a file using a snappy library binding or a tool like [snzip](https://github.com/kubo/snzip) which does so with its `snappy-in-java` format. 
 * A file `mergelist.txt` containing information about objects which span multiple overlay ids with the format specified below
+* Several `*.xyz` files containing vertices, colors and indices to define a *point cloud*. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree. The format is specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files/_edit#point-cloud-xyz).
 
 ###Merge list
 
@@ -44,8 +45,8 @@ proofread merge
 ```
 
 ### Point cloud (`.xyz`)
-A point cloud is a collection of points, colors and indices. In KNOSSOS we represent it as triangle mesh.
-It’s a simple space-separated variation of the text-based `.xyz` file format:
+A point cloud is a collection of points, colors and indices. In KNOSSOS we represent it as triangle mesh. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree.
+The format is a simple space-separated variation of the text-based `.xyz` file format:
 ```
 Version
 Vertex_Count
