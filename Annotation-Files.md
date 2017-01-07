@@ -7,7 +7,7 @@ the filenames consist of: the experiment name, '\_', the magnification, 'x' 'y' 
 e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`  
 You can generate these by dumping the in-memory representation of a [snappy](https://github.com/google/snappy)-compressed cube into a file using a snappy library binding or a tool like [snzip](https://github.com/kubo/snzip) which does so with its `snappy-in-java` format. 
 * A file `mergelist.txt` containing information about objects which span multiple overlay ids with the format specified below
-* Several `*.xyz` files containing vertices, colors and indices to define a *point cloud*. The filename usually consists only of the tree id to which the point cloud belongs. Otherwise the point cloud will be associated to a newly created tree. The format is specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files#point-cloud-xyz).
+* Several `*.ply` files containing vertices, colors and indices to define a *triangle mesh*. The filename usually consists only of the tree id to which the mesh belongs. Otherwise the mesh will be associated to a newly created tree. Details about the format are specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files#triangle-mesh-ply).
 
 ###Merge list
 
@@ -44,37 +44,52 @@ neuron
 proofread merge
 ```
 
-### Triangle Mesh (`.xyz`)
+### Triangle Mesh (`.ply`)
 A triangle mesh is a collection of vertices, colors and indices. The filename usually consists only of the tree id to which the mesh belongs. Otherwise it will be associated to a newly created tree.
-The format is a simple space-separated variation of the text-based `.xyz` file format:
+We use the [ply file format](https://en.wikipedia.org/wiki/PLY_(file_format)) for loading and saving meshes.
+We chose this format because it is very simple and extensible at the same time, it can be stored as text as well as binary and python and C++ libraries are available to create and read ply files.
+At the moment KNOSSOS can load ply files with following header:
 ```
-Version
-Vertex_Count
-Vertex, {Vertex}
-Index, {Index}
+ply
+format: [ascii|binary_little_endian|binary_big_endian] 1.0
+element vertex #vertices
+property float x
+property float y
+property float z
+element color #colors
+property float r
+property float g
+property float b
+property float a
+element face #faces
+property uint v1
+property uint v2
+property uint v3
+end_header
 ```
-```
-Version = v., '\n';
-Vertex_Count = int32, '\n'
-Vertex = Position, [' ', Color], '\n';
-Position = int32, ' ', int32, ' ', int32;
-Color = float, ' ', float, ' ', float
-Index = uint32, '\n'
-```
-
-`Version` is a version number for the file format. The current version number is: `v0`.  
-`Position` are space-separated x, y and z voxel coordinates assigned to the vertex.  
-`Color` is an optional space separated tuple of the red, green, blue and alpha components of a custom color.  
-`Index` indexes into the vertices to define a triangle.  
-
+The color element is optional. If no colors are specified, the mesh will have the same color as its skeleton tree.
 Example: 
 ```
-v0
-3
-0 0 0 1 0 0 1
-100 0 0 1 0 0 1
-50 50 0 1 0 0 1
-0
-1
-2
+ply
+format: ascii 1.0
+element vertex 3
+property float x
+property float y
+property float z
+element color 3
+property float r
+property float g
+property float b
+property float a
+element face 1
+property uint v1
+property uint v2
+property uint v3
+0 0 0
+100 0 0
+50 50 0
+1 0 0 1
+1 0 0 1
+1 0 0 1
+1 2 3
 ```
