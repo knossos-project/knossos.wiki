@@ -56,15 +56,12 @@ element vertex #vertices
 property float x
 property float y
 property float z
-element color #colors
-property float r
-property float g
-property float b
-property float a
+property uint8 red
+property uint8 green
+property uint8 blue
+property uint8 alpha
 element face #faces
-property uint v1
-property uint v2
-property uint v3
+property list uint8 uint vertex_indices
 end_header
 ```
 The color element is optional. If no colors are specified, the mesh will have the same color as its skeleton tree.
@@ -76,20 +73,14 @@ element vertex 3
 property float x
 property float y
 property float z
-element color 3
-property float r
-property float g
-property float b
-property float a
+property uint8 red
+property uint8 green
+property uint8 blue
+property uint8 alpha
 element face 1
-property uint v1
-property uint v2
-property uint v3
-0 0 0
-100 0 0
-50 50 0
-1 0 0 1
-1 0 0 1
-1 0 0 1
+property list uint8 uint vertex_indices
+0 0 0 255 0 0 255
+100 0 0 255 0 0 255
+50 50 0 255 0 0 255
 1 2 3
 ```
