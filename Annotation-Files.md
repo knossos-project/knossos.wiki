@@ -47,7 +47,7 @@ proofread merge
 ### Triangle Mesh (`.ply`)
 A triangle mesh is a collection of vertices, colors and indices. The filename usually consists only of the tree id to which the mesh belongs. Otherwise it will be associated to a newly created tree.
 We use the [ply file format](https://en.wikipedia.org/wiki/PLY_(file_format)) for loading and saving meshes.
-We chose this format because it is very simple and extensible at the same time, it can be stored as text as well as binary and python and C++ libraries are available to create and read ply files.
+We chose this format because it is very simple and extensible at the same time, it can be stored as text as well as binary, it supports per vertex colors and python and C++ libraries are available to create and read ply files.
 At the moment KNOSSOS can load ply files with following header:
 ```
 ply
