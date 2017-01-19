@@ -51,7 +51,7 @@ We chose this format because it is very simple and extensible at the same time, 
 At the moment KNOSSOS can load ply files with following header:
 ```
 ply
-format: [ascii|binary_little_endian|binary_big_endian] 1.0
+format [ascii|binary_little_endian|binary_big_endian] 1.0
 element vertex #vertices
 property float x
 property float y
@@ -68,7 +68,7 @@ The color element is optional. If no colors are specified, the mesh will have th
 Example: 
 ```
 ply
-format: ascii 1.0
+format ascii 1.0
 element vertex 3
 property float x
 property float y
@@ -79,6 +79,7 @@ property uint8 blue
 property uint8 alpha
 element face 1
 property list uint8 uint vertex_indices
+end_header
 0 0 0 255 0 0 255
 100 0 0 255 0 0 255
 50 50 0 255 0 0 255
