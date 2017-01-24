@@ -85,3 +85,33 @@ end_header
 50 50 0 255 0 0 255
 1 2 3
 ```
+
+
+
+This Python code fragment allows you to write valid KNOSSOS ply files from a flat list of indices (3 consecutive integers defining a triangle) and a flat list of vertices (of format [x1,y1,z1,x2,y2,z2,....]).
+
+    def make_ply_string(indices, vertices, rgba_color):
+        """
+        Creates a ply str that can be included into a .k.zip for rendering in KNOSSOS.
+        :param indices: iterable of indices (int)
+        :param vertices: iterable of vertices (int)
+        :param rgba_color: 4-tuple (uint8)
+        :return:
+        """
+    
+        # create header
+        ply_str = 'ply\nformat ascii 1.0\nelement vertex {0}\nproperty float x\nproperty float y\nproperty float z\n'\
+                  'property uint8 red\nproperty uint8 green\nproperty uint8 blue\nproperty uint8 alpha\n'\
+                  'element face {1}\nproperty list uint8 uint vertex_indices\nend_header\n'.format(len(vertices) / 3, len(indices) / 3)
+    
+        for v in zip(vertices[0::3], vertices[1::3], vertices[2::3]):
+            ply_str += '{0} {1} {2} {3} {4} {5} {6}\n'.format(v[0], v[1], v[2],
+                                                              rgba_color[0],
+                                                              rgba_color[1],
+                                                              rgba_color[2],
+                                                              rgba_color[3])
+    
+        for face in zip(indices[0::3], indices[1::3], indices[2::3]):
+            ply_str += '3 {0} {1} {2}\n'.format(face[0], face[1], face[2])
+    
+        return ply_str
