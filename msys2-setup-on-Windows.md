@@ -5,9 +5,8 @@
 The package names are: (shared build – for development)
 * **qt5:** mingw-w64-x86_64-qt5
 * **boost:** mingw-w64-x86_64-boost
-* **freeglut:** mingw-w64-x86_64-freeglut
 * **google snappy:** mingw-w64-x86_64-snappy
 
-If the package names have changed, you can always look for the correct package name with `pacman -Ss [substring]`, e.g. `pacman -Ss freeglut`
+If the package names have changed, you can always look for the correct package name with `pacman -Ss [substring]`, e.g. `pacman -Ss qt5`
 
 * **quazip and PythonQt:** download and install the `x86_64` versions of the [unnofficial packages](https://drive.google.com/folderview?id=0B1vZJx8YIElmMWY2ckNtYmtBVGs) with `pacman -U [packagename]`
