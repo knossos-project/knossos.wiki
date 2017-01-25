@@ -46,8 +46,8 @@ proofread merge
 
 ### Triangle Mesh (`.ply`)
 A triangle mesh is a collection of vertices, colors and indices. The filename usually consists only of the tree id to which the mesh belongs. Otherwise it will be associated to a newly created tree.
-We use the [ply file format](https://en.wikipedia.org/wiki/PLY_(file_format)) for loading and saving meshes.
-We chose this format because it is very simple and extensible at the same time, it can be stored as text as well as binary, it supports per vertex colors and python and C++ libraries are available to create and read ply files.
+We use the [ply file format](http://paulbourke.net/dataformats/ply/) for loading and saving meshes.
+We chose this format because it is very simple and extensible at the same time, it can be stored as text as well as binary, it supports per vertex colors and [python](https://github.com/dranjan/python-plyfile) and [C++](https://github.com/ddiakopoulos/tinyply) libraries are available to create and read ply files.
 At the moment KNOSSOS can load ply files with following header:
 ```
 ply
@@ -64,8 +64,15 @@ element face #faces
 property list uint8 uint vertex_indices
 end_header
 ```
-The color element is optional. If no colors are specified, the mesh will have the same color as its skeleton tree.
-Example: 
+In the ply format an element is declared as a name, the number of instances and its properties.
+Above we have e.g. `#vertices` vertex elements with properties x, y, z, red, green, blue, alpha.
+So after the header `#vertices` lines should follow, each one with space-separated values for those properties. After them come `#faces` lines of face elements respectively.
+
+Note that a face is a property list. So each line starts with the length of the list (for a triangle mesh 3) followed by the list itself: space-separated vertex indices.
+
+The vertex color properties are optional. If no colors are specified, the mesh will have the same color as its skeleton tree.
+
+In the example below we declare a minimal mesh with 3 vertices and 1 face. The vertices are red and at positions (0, 0, 0), (100, 0, 0) and (50, 50, 0). The last line describes the face by saying that it consists of 3 vertices with indices 1, 2 and 3.
 ```
 ply
 format ascii 1.0
@@ -83,10 +90,8 @@ end_header
 0 0 0 255 0 0 255
 100 0 0 255 0 0 255
 50 50 0 255 0 0 255
-1 2 3
+3 1 2 3
 ```
-
-
 
 This Python code fragment allows you to write valid KNOSSOS ply files from a flat list of indices (3 consecutive integers defining a triangle) and a flat list of vertices (of format [x1,y1,z1,x2,y2,z2,....]).
 
