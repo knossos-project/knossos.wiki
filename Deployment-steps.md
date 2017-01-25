@@ -27,5 +27,5 @@
 * build with CMake flag `BUILD_SHARED_LIBS=FALSE` (there’re currently hard coded paths inside `CustomLibraryLocations.cmake`)
 
 ### Windows Setup
-* put the static `knossos32.exe` and `knossos64.exe` and their corresponding python installers (make sure the filenames are correct in the `*.iss` files) in the `installer` dir
-* run both scripts (Inno Setup (http://www.jrsoftware.org/isdl.php#stable))
+* put the static `knossos64.exe` and the corresponding python installer (make sure the filenames are correct in the `bundle.wxs` file) in the `installer/wix` dir
+* run the script `create-installer.sh`
