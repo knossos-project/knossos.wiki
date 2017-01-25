@@ -4,16 +4,14 @@
 * release-deploy
 
 ### Preparation – version update
-* `version.h.in`
-* `resources/doc/documentation.html`
-* `installer/aur/PKGBUILD`
+* `version.h`
 * `installer/knossos/DEBIAN/control`
-* `installer/install32.iss`
-* `installer/install64.iss`
+* `wix/bundle.wxs`
+* `wix/knossos.wxs`
 * maybe update Splash
 
 ### Source release – `git tag` and build
-* `KREVISION` inside `version.h` in the build directory should automatically get updated
+* `KREVISION` inside `buildinfo.h` in the build directory should automatically get updated
 
 ## Distribution release
 ### AUR package
@@ -21,8 +19,7 @@
 (you cannot test the final AUR package beforehand because it is build upon the git tag)
 
 ### Debian package
-* you probably need nearly all of the output of `ldd knossos` as well as `knossos/opt/knossos/sqldrivers` and at least the platform plugin inside `knossos/opt/knossos/platforms` and their dependencies
-* `create-deb.sh` will try to update the knossos executable in `knossos/opt/knossos` (change the path accordingly or copy manually) and build a Debian package
+* `create-deb.sh` will copy the knossos executable from `../../knossos-release/` (change to your liking) all required dependencies (except python) and plugins to `knossos/opt/knossos`. After that it builds a Debian package
 * don’t rename it, when installing the linter will hunt you
 
 ### Windows static build
