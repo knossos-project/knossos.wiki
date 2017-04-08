@@ -72,7 +72,7 @@ Note that a face is a property list. So each line starts with the length of the 
 
 The vertex color properties are optional. If no colors are specified, the mesh will have the same color as its skeleton tree.
 
-In the example below we declare a minimal mesh with 3 vertices and 1 face. The vertices are red and at positions (0, 0, 0), (100, 0, 0) and (50, 50, 0). The last line describes the face by saying that it consists of 3 vertices with indices 1, 2 and 3.
+In the example below we declare a minimal mesh with 3 vertices and 1 face. The vertices are red and at positions (0, 0, 0), (100, 0, 0) and (50, 50, 0). The last line describes the face by saying that it consists of 3 vertices with indices 0, 1 and 2.
 ```
 ply
 format ascii 1.0
@@ -90,7 +90,7 @@ end_header
 0 0 0 255 0 0 255
 100 0 0 255 0 0 255
 50 50 0 255 0 0 255
-3 1 2 3
+3 0 1 2
 ```
 
 This Python code fragment allows you to write valid KNOSSOS ply files from a flat list of indices (3 consecutive integers defining a triangle) and a flat list of vertices (of format [x1,y1,z1,x2,y2,z2,....]).
