@@ -9,7 +9,7 @@ You can generate these by dumping the in-memory representation of a [snappy](htt
 * A file `mergelist.txt` containing information about objects which span multiple overlay ids with the format specified below
 * Several `*.ply` files containing vertices, colors and indices to define a *triangle mesh*. The filename usually consists only of the tree id to which the mesh belongs. Otherwise the mesh will be associated to a newly created tree. Details about the format are specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files#triangle-mesh-ply).
 
-###Merge list
+### Merge list
 
 The merge list is used to group supervoxels (groups of voxels with the same unique ID) into objects and assign information to them. 
 It’s just a text file where each object occupies 4 lines. 
