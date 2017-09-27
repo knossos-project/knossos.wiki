@@ -21,7 +21,15 @@ The task management API allows annotators to connect to a project’s server fro
 * **URL:** [hosturl] + "api/2/session/"
 * **Request type:** GET
 * **Response:**
-
+  - If user hasn’t started any task, yet:
+    ```
+    {
+        "username":"bob",
+        "first_name": "Bob",
+        "last_name": "Tracerman"
+    }
+    ```
+  - If user has an open task:
     ```
     {
         "username": "bob",
@@ -40,6 +48,7 @@ The task management API allows annotators to connect to a project’s server fro
 * **Reply:** Http code
 
 ### Start New Task
+Only available if user has no open task.
 
 * **URL:** [hosturl] + "/api/2/new_task/"
 * **Request type:** POST
