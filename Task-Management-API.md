@@ -1,6 +1,8 @@
 ## Task Management API
 
-The task management API allows annotators to connect to a project’s server from within KNOSSOS to download tasks, solve them inside KNOSSOS and submit results. Following actions are currently supported:
+The task management API allows annotators to connect to a project’s server from within KNOSSOS to download tasks, solve them inside KNOSSOS and submit results. Below is a list of currently available actions. Feel free to contact us on this, we are happy to answer your questions and can implement new API features if desired.
+
+KNOSSOS sends requests, server replies.
 
 ### Login
 
