@@ -27,5 +27,6 @@
 * build with CMake flag `BUILD_SHARED_LIBS=FALSE` (there’re currently hard coded paths inside `CustomLibraryLocations.cmake`)
 
 ### Windows Setup
-* put the static `knossos64.exe` and the corresponding python installer (make sure the filenames are correct in the `bundle.wxs` file) in the `installer/wix` dir
+* put the static `knossos64.exe` and the corresponding python installer (make sure the filenames are correct in the `bundle.wxs` and in `knossos.wxs` file) in the `installer/wix` dir
 * run the script `create-installer.sh`
+* Do **NOT** change the UpgradeCode. **NEVER**. Neither in `knossos.wxs` nor in `bundle.wxs`. Otherwise the old version wont be uninstalled on an upgrade.
