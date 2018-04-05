@@ -5,7 +5,7 @@ The annotation files `*.k.zip` are zip archives that can currently contain 4 thi
 * several `*.seg.sz` files containing segmentation overlay cubes which are loaded at higher priority than files from disk and saved when cubes got edited  
 the filenames consist of: the experiment name, '\_', the magnification, 'x' 'y' and 'z' with their respective cubes coordinates  
 e.g. `2012-03-07_AreaX14_mag1` `_` `mag1` `x41` `y40` `z22` `.seg.sz`  
-You can generate these by dumping the in-memory representation of a [snappy](https://github.com/google/snappy)-compressed cube into a file using a snappy library binding or a tool like [snzip](https://github.com/kubo/snzip) which does so with its `snappy-in-java` format. 
+You can generate these by dumping the in-memory representation of a [snappy](https://github.com/google/snappy)-compressed cube into a file using a snappy library binding or a tool like [snzip](https://github.com/kubo/snzip) using the `raw` format. 
 * A file `mergelist.txt` containing information about objects which span multiple overlay ids with the format specified below
 * Several `*.ply` files containing vertices, colors and indices to define a *triangle mesh*. The filename usually consists only of the tree id to which the mesh belongs. Otherwise the mesh will be associated to a newly created tree. Details about the format are specified [below](https://github.com/knossos-project/knossos/wiki/Annotation-Files#triangle-mesh-ply).
 
