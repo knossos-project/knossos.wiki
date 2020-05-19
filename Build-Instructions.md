@@ -10,11 +10,13 @@ Some distributions do not provide adequate versions of KNOSSOS’ dependencies o
 
 ```
 $ git clone git://github.com/fsquillace/junest
-$ junest/bin/junest -f
-> pacman -Syu sudo
-> yogurt -S base-devel git ttf-dejavu qt5-python27-git
+$ junest/bin/junest
+> yay -Sy --ignore sudo base-devel git ttf-dejavu qt5-python27-git
 ```
-then `yogurt -S knossos` or `yogurt -S knossos-git`
+answer with `n` to 
+>:: sudo is in IgnorePkg/IgnoreGroup. Install anyway? [Y/n]
+
+then `yay -S knossos` or `yay -S knossos-git`
 
 You need to have a `libGL` version installed which is compatible to the driver in your host OS (it will ask you which one to install).  
 For the opensource drivers of all vendors this is `mesa-libgl`.  
