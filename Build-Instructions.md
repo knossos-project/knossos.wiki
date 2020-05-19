@@ -1,7 +1,7 @@
 This Project uses [CMake](http://cmake.org/) to generate its makefiles.  
 It is also encouraged that you use the [ninja](http://martine.github.io/ninja/) buildengine.  
 We use the `QtCreator` IDE which has support for both of the above.  
-For development on `Windows` we use [msys2](https://github.com/knossos-project/knossos/wiki/msys2-setup-on-Windows) where nearly all dependencies are available as official packages (`QuaZIP` and `PythonQt` are currently only packaged inhouse)
+For development on `Windows` we use [msys2](https://github.com/knossos-project/knossos/wiki/msys2-setup-on-Windows) where nearly all dependencies are available as official packages ([`QuaZIP`](https://github.com/knossos-project/knossos/releases/download/nightly-dev/mingw-w64-x86_64-quazip-static.pkg.tar.xz) and [`PythonQt`](https://github.com/knossos-project/knossos/releases/download/nightly-dev/mingw-w64-x86_64-pythonqt-static.pkg.tar.xz) are currently only packaged inhouse). 
 There is also a `CustomLibraryLocations.cmake` where you can tell CMake to search for prerequisites in non-standard locations. 
 
 ### Step-by-Step: Setting up a Linux Build Environment
