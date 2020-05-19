@@ -10,8 +10,9 @@ Some distributions do not provide adequate versions of KNOSSOS’ dependencies o
 
 ```
 $ git clone git://github.com/fsquillace/junest
+$ junest/bin/junest setup
 $ junest/bin/junest
-> yay -Sy --ignore sudo base-devel git ttf-dejavu qt5-python27-git
+> yay -Syu --ignore sudo base-devel git ttf-dejavu qt5-python27-git
 ```
 answer with `n` to 
 >:: sudo is in IgnorePkg/IgnoreGroup. Install anyway? [Y/n]
